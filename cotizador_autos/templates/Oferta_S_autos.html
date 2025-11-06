@@ -1,0 +1,61 @@
+{% extends 'layouts/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div id="section_oferta">
+    <!-- Contenido de la oferta con variables de Django -->
+    <h1 id="título_cotización" >Se ha realizado su cotización de manera exitosa</h1>
+    <img id="imgn1" src="{% static 'check.PNG' %}" alt="imgcheck">
+    <h3 id="subtítulo_cotización">Presentamos nuestra oferta del Seguro de Automotores de acuerdo a sus datos:</h3>
+    <embed id="pdfViewer" src="data:application/pdf;base64,{{pdf_base64}}" type="application/pdf">
+    <div id="Abrir_oferta" style="margin-top: 50px; display: flex; justify-content: center;">
+        <a href="data:application/pdf;base64,{{ pdf_base64 }}"
+            target="_blank"
+            style="text-decoration: none; display: flex; align-items: center; gap: 8px; color: #333;">
+                <img src="{% static 'Imagen de pdf.png' %}" alt="PDF" style="width: 18px; height: 22.5px;">
+                <span style="font-size: 19px">Oferta del Seguro de Automotores Individual</span>
+        </a>
+    </div>
+    <h3 id="formulario_subtítulo2">De aceptar los términos de la cotización, envíe la documentación listada en la oferta, al correo:</h3>
+    <h3 id="mail_c">comercial@seatlan.sv</h3>
+    <div id="Bloque_elementos">
+        <h3 id="Texto_Arriba">Documentos adjuntos</h3>
+        <div class="document-list">
+            <div>
+                {% for documento in documentos %}
+                    <p id="Elemento_pdf">
+                        <!-- Ícono PDF a la izquierda -->
+                        <span class="icon-left">
+                            <img src="{% static 'Imagen de pdf.png' %}" alt="PDF Icon">
+                        </span>
+
+                        <!-- Nombre del documento -->
+                        <span class="document-title">
+                            <a id="documento_nombre" href="{{ documento.url }}" target="_blank">
+                                {{ documento.nombre }}
+                            </a>
+                        </span>
+
+                        <!-- Ícono de descarga a la derecha
+                        <span class="icon-right">
+                            <a href="{{ documento.url }}" download>
+                                <img src="{% static 'Imagen de descarga2.png' %}" alt="Download Icon">
+                            </a>
+                        </span>-->
+                    </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <hr id="línea2">
+    <h3 id="formulario_subtítulo3">Cualquier consulta, puede comunicarse a través de nuestros medios:</h3>
+    <h3 id="email">Correo: aseguradoatlantida@seatlan.sv</h3>
+    <h3 id="teléfo">Tel: 2283-0800</h3>
+
+    <!--<img id="imgformulario" src="{% static 'formulario.png' %}" alt="íconoformulario">
+    <div id="formulario">
+        <a href="https://www.segurosatlantida.com.sv/contactanos" target="_blank"><button id="botónformulario">Consultas</button></a>
+    </div>-->
+</div>
+{% endblock %}
